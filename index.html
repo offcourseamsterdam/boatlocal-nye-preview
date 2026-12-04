@@ -77,7 +77,7 @@ var state = {guests:12,time:'',type:'all',sort:'late'};
 var cache = {};
 
 function $(id){return document.getElementById(id);}
-var grid = $('grid'), status = $('status');
+var gridEl = $('grid'), statusEl = $('status');
 
 function money(n){return '€' + Number(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function clean(name){return String(name).replace(/\s+[-–•]\s+/g,' — ').trim();}
@@ -91,7 +91,7 @@ function collect(guests){
     var items = s.results || [];
     var rows = [];
     var done = 0;
-    status.textContent = 'Checking ' + items.length + ' boats for ' + guests + ' guests…';
+    statusEl.textContent = 'Checking ' + items.length + ' boats for ' + guests + ' guests…';
     var queue = items.slice();
     function worker(){
       if(!queue.length) return Promise.resolve();
@@ -105,7 +105,7 @@ function collect(guests){
         .catch(function(){})
         .then(function(){
           done++;
-          if(done % 4 === 0) status.textContent = 'Checked ' + done + ' of ' + items.length + ' boats…';
+          if(done % 4 === 0) statusEl.textContent = 'Checked ' + done + ' of ' + items.length + ' boats…';
           return worker();
         });
     }
@@ -188,20 +188,20 @@ function render(rows){
       return String(lb).localeCompare(String(la));
     });
   }
-  status.textContent = list.length + ' boats bookable for ' + state.guests + ' guests on 31 December 2026' +
+  statusEl.textContent = list.length + ' boats bookable for ' + state.guests + ' guests on 31 December 2026' +
     (state.time ? ' · departing ' + state.time + ' or later' : '') + ' · all-in prices';
-  grid.innerHTML = list.length
+  gridEl.innerHTML = list.length
     ? list.map(function(r){ return card(r, state.guests); }).join('')
     : '<div class="empty">No boat matches these filters. Try fewer guests or an earlier departure time.</div>';
 }
 
 function run(){
   var g = state.guests;
-  grid.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  gridEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
   var p = cache[g] ? Promise.resolve(cache[g]) : collect(g).then(function(rows){ cache[g] = rows; return rows; });
   p.then(render).catch(function(){
-    status.textContent = 'Could not load live availability from the booking system.';
-    grid.innerHTML = '<div class="empty">Live data is not reachable from this page right now. Open boatlocal.nl directly, or try again in a minute.</div>';
+    statusEl.textContent = 'Could not load live availability from the booking system.';
+    gridEl.innerHTML = '<div class="empty">Live data is not reachable from this page right now. Open boatlocal.nl directly, or try again in a minute.</div>';
   });
 }
 
