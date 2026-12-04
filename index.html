@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year's Eve canal cruises in Amsterdam · 31 December 2026 · Boat Local preview</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#07131a;--card:#0f1f28;--line:#21404e;--tx:#e9f2f6;--dim:#93a9b6;--acc:#3ecf9a;--gold:#f4c66a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#12303c 0%,#07131a 55%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
+header h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em}
+header p{color:var(--dim);max-width:720px;margin:0 0 22px}
+.badge{display:inline-block;background:#12303c;border:1px solid var(--line);color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+select,input{background:#0a1a22;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:15px;font-family:inherit}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:34px;height:36px;border-radius:9px;border:1px solid var(--line);background:#0a1a22;color:var(--tx);font-size:18px;cursor:pointer}
+.stepper input{width:64px;text-align:center}
+.status{color:var(--dim);font-size:14px;margin:0 0 18px;min-height:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a1a22;display:block}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#0c202a;border:1px solid var(--line);color:var(--dim)}
+.tag.p{color:var(--acc);border-color:#1d5c47}
+.tag.hol{color:var(--gold);border-color:#5c4a1d}
+.times{display:flex;flex-wrap:wrap;gap:5px}
+.t{font-size:12px;padding:3px 7px;border-radius:7px;background:#0a1a22;border:1px solid var(--line)}
+.price{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.price b{font-size:21px}
+.price small{color:var(--dim);font-size:12px;display:block}
+.dur{color:var(--dim);font-size:12px;margin-top:4px}
+.cta{display:inline-block;text-align:center;background:var(--acc);color:#04140e;font-weight:650;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:40px 10px;border:1px dashed var(--line);border-radius:14px}
+footer{margin-top:34px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px;max-width:820px}
+footer a{color:var(--acc)}
+.skel{height:300px;border-radius:16px;background:linear-gradient(100deg,#0f1f28,#16303b,#0f1f28);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">Preview · not live</span>
+<h1>New Year's Eve canal cruises in Amsterdam</h1>
+<p>Every private and shared cruise that is really bookable on 31 December 2026, with the all-in price for your group and the departure times that still have space. Prices come straight from the Boat Local booking system.</p>
+</header>
+
+<div class="controls">
+<div class="field"><label>Guests</label><div class="stepper"><button id="minus">−</button><input id="guests" type="number" min="1" max="40" value="12"><button id="plus">+</button></div></div>
+<div class="field"><label>Departure from</label><select id="time"><option value="">Any time</option><option value="18:00">18:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option></select></div>
+<div class="field"><label>Type</label><select id="type"><option value="all">All boats</option><option value="private">Private only</option><option value="shared">Shared only</option></select></div>
+<div class="field"><label>Sort</label><select id="sort"><option value="late">Latest departure</option><option value="price">Lowest price</option><option value="times">Most times</option></select></div>
+</div>
+
+<p class="status" id="status">Loading live availability…</p>
+<div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+
+<footer>
+<p><b>How to read this.</b> All prices are all-in for the number of guests you picked: boat price, city tax (€2.70 per person) and the 1.5% booking fee. Holiday pricing for 31 December is included where the boat uses it. Shared cruises show the price per person and the total for your group.</p>
+<p>Smoking and music from a Bluetooth speaker are fine on all our boats. Tell us what you want when you book, so the skipper can prepare.</p>
+<p>Source: Boat Local availability API, <span id="stamp"></span>. Full guide: <a href="https://boatlocal.nl/amsterdam/new-years-eve-canal-cruise-amsterdam?date=2026-12-31">boatlocal.nl · New Year's Eve canal cruise</a>.</p>
+</footer>
+</div>
+
+<script>
+var API = 'https://boatlocal.nl/api/v1';
+var DATE = '2026-12-31';
+var FEAT = {toilet:'Toilet',heating:'Heating',rain_protected:'Rain cover',open_boat:'Open deck',drinks_included:'Drinks included',unlimited_drinks:'Unlimited drinks',snacks_included:'Snacks',pet_friendly:'Pets welcome',free_cancellation:'Free cancellation',small_group:'Small group',classic_river_boat:'Classic boat',amsterdam_light_festival:'Light Festival'};
+var state = {guests:12,time:'',type:'all',sort:'late'};
+var cache = {};
+
+function $(id){return document.getElementById(id);}
+var grid = $('grid'), status = $('status');
+
+function money(n){return '€' + Number(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clean(name){return String(name).replace(/\s+[-–•]\s+/g,' — ').trim();}
+
+function getJSON(url){
+  return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+}
+
+function collect(guests){
+  return getJSON(API + '/search?date=' + DATE + '&guests=' + guests).then(function(s){
+    var items = s.results || [];
+    var rows = [];
+    var done = 0;
+    status.textContent = 'Checking ' + items.length + ' boats for ' + guests + ' guests…';
+    var queue = items.slice();
+    function worker(){
+      if(!queue.length) return Promise.resolve();
+      var it = queue.shift();
+      var c = it.cruise;
+      return getJSON(API + '/cruises/' + c.slug + '/availability?from=' + DATE + '&to=' + DATE + '&guests=' + guests)
+        .then(function(a){
+          var d = a && a.dates && a.dates[0] && a.dates[0].departures;
+          if(d && d.length) rows.push({c:c, deps:d});
+        })
+        .catch(function(){})
+        .then(function(){
+          done++;
+          if(done % 4 === 0) status.textContent = 'Checked ' + done + ' of ' + items.length + ' boats…';
+          return worker();
+        });
+    }
+    var workers = [];
+    for(var i = 0; i < 4; i++) workers.push(worker());
+    return Promise.all(workers).then(function(){ return rows; });
+  });
+}
+
+function visibleDeps(row){
+  return row.deps.filter(function(d){ return !state.time || d.time >= state.time; });
+}
+
+function priceFor(row, guests){
+  var vd = visibleDeps(row);
+  var d0 = vd[0] || row.deps[0];
+  var opts = d0.price.options || [];
+  if(row.c.type === 'private'){
+    var list = opts.slice().sort(function(a,b){ return a.total - b.total; });
+    return {kind:'boat', list:list, best:list[0]};
+  }
+  var adult = null;
+  for(var i = 0; i < opts.length; i++){ if(/adult/i.test(opts[i].name)){ adult = opts[i]; break; } }
+  if(!adult){ adult = opts.slice().sort(function(a,b){ return b.total - a.total; })[0]; }
+  return {kind:'pp', adult:adult, per:adult.total / guests, total:adult.total};
+}
+
+function card(row, guests){
+  var vd = visibleDeps(row);
+  var p = priceFor(row, guests);
+  var priv = row.c.type === 'private';
+  var cap = row.c.capacity && row.c.capacity.max;
+  var hol = row.deps.some(function(d){ return d.price && d.price.holidayPricing; });
+  var times = [];
+  vd.forEach(function(d){ if(times.indexOf(d.time) < 0) times.push(d.time); });
+  times.sort();
+  var shown = times.slice(0,6);
+  var feats = (row.c.features || []).map(function(f){ return FEAT[f]; }).filter(Boolean).slice(0,4);
+  var img = (row.c.images && row.c.images[0]) || '';
+  var link = 'https://boatlocal.nl/cruise/' + row.c.slug + '?date=' + DATE + '&guests=' + guests;
+  var priceBlock;
+  if(priv){
+    priceBlock = '<b>' + money(p.best.total) + '</b><small>all-in for the whole boat · ' + (p.best.durationMinutes ? p.best.durationMinutes + ' min' : p.best.name) + '</small>';
+    if(p.list.length > 1){
+      priceBlock += '<div class="dur">' + p.list.map(function(o){ return (o.durationMinutes ? o.durationMinutes + ' min · ' : '') + money(o.total); }).join(' &nbsp;|&nbsp; ') + '</div>';
+    }
+  } else {
+    priceBlock = '<b>' + money(p.per) + '</b> <span class="dur">per person</span><small>' + money(p.total) + ' all-in for ' + guests + ' guests</small>';
+  }
+
+  return '<article class="card">' +
+    (img ? '<img loading="lazy" src="' + img + '" alt="">' : '') +
+    '<div class="body">' +
+    '<div class="tags"><span class="tag ' + (priv ? 'p' : '') + '">' + (priv ? 'Private boat' : 'Shared cruise') + '</span>' +
+    (cap ? '<span class="tag">max ' + cap + ' guests</span>' : '') +
+    (hol ? '<span class="tag hol">holiday price</span>' : '') + '</div>' +
+    '<h3>' + clean(row.c.name) + '</h3>' +
+    (feats.length ? '<div class="tags">' + feats.map(function(f){ return '<span class="tag">' + f + '</span>'; }).join('') + '</div>' : '') +
+    '<div class="times">' + shown.map(function(t){ return '<span class="t">' + t + '</span>'; }).join('') +
+    (times.length > shown.length ? '<span class="t">+' + (times.length - shown.length) + ' more</span>' : '') + '</div>' +
+    '<div class="price">' + priceBlock + '</div>' +
+    '<a class="cta" href="' + link + '" target="_blank" rel="noopener">Check this boat on boatlocal.nl</a>' +
+    '</div></article>';
+}
+
+function render(rows){
+  var list = rows.filter(function(r){ return visibleDeps(r).length; });
+  if(state.type !== 'all') list = list.filter(function(r){ return r.c.type === state.type; });
+  if(state.sort === 'price'){
+    list.sort(function(a,b){
+      var pa = priceFor(a,state.guests), pb = priceFor(b,state.guests);
+      return (pa.kind === 'boat' ? pa.best.total : pa.per) - (pb.kind === 'boat' ? pb.best.total : pb.per);
+    });
+  } else if(state.sort === 'times'){
+    list.sort(function(a,b){ return visibleDeps(b).length - visibleDeps(a).length; });
+  } else {
+    list.sort(function(a,b){
+      var la = visibleDeps(a).map(function(d){return d.time;}).sort().pop();
+      var lb = visibleDeps(b).map(function(d){return d.time;}).sort().pop();
+      return String(lb).localeCompare(String(la));
+    });
+  }
+  status.textContent = list.length + ' boats bookable for ' + state.guests + ' guests on 31 December 2026' +
+    (state.time ? ' · departing ' + state.time + ' or later' : '') + ' · all-in prices';
+  grid.innerHTML = list.length
+    ? list.map(function(r){ return card(r, state.guests); }).join('')
+    : '<div class="empty">No boat matches these filters. Try fewer guests or an earlier departure time.</div>';
+}
+
+function run(){
+  var g = state.guests;
+  grid.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  var p = cache[g] ? Promise.resolve(cache[g]) : collect(g).then(function(rows){ cache[g] = rows; return rows; });
+  p.then(render).catch(function(){
+    status.textContent = 'Could not load live availability from the booking system.';
+    grid.innerHTML = '<div class="empty">Live data is not reachable from this page right now. Open boatlocal.nl directly, or try again in a minute.</div>';
+  });
+}
+
+$('minus').onclick = function(){ state.guests = Math.max(1, state.guests - 1); $('guests').value = state.guests; run(); };
+$('plus').onclick = function(){ state.guests = Math.min(40, state.guests + 1); $('guests').value = state.guests; run(); };
+$('guests').onchange = function(e){ state.guests = Math.max(1, Math.min(40, parseInt(e.target.value,10) || 12)); e.target.value = state.guests; run(); };
+$('time').onchange = function(e){ state.time = e.target.value; run(); };
+$('type').onchange = function(e){ state.type = e.target.value; run(); };
+$('sort').onchange = function(e){ state.sort = e.target.value; run(); };
+
+$('stamp').textContent = new Date().toISOString().slice(0,16).replace('T',' ') + ' UTC';
+run();
+</script>
+</body>
+</html>
